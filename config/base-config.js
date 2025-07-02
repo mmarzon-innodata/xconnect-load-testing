@@ -1,0 +1,25 @@
+// Global parameters (same as JMeter)
+export const baseUrl = 'https://synergy-profile.innodata.com';
+export const userId = __ENV.USER_ID || '1778';
+export const freelanceId = __ENV.FREELANCER_ID || '6514';
+export const sessionId = __ENV.SESSION_ID || '5v548mmtqmuvs0pli4qp4fir0b';
+
+// Define ramping VUS for expected load for specific scenarios
+export const userProfileVUs = 1;
+export const searchJobsVUs = 1;
+export const jobInfoVUs = 1;
+
+// Define constant VUs for other scenarios
+export const applyJobVUs = 1;
+export const saveJobVUs = 1;
+export const uploadPhotoVUs = 1;
+export const updateProfileVUs = 1;
+export const publicViewVUs = 1;
+export const profileOverviewVUs = 1;
+export const languageVUs = 1;
+export const workPreferenceVUs = 1;
+export const educationVUs = 1;
+export const bankInfoVUs = 1;
+export const documentsVUs = 1;
+export const saveICAPVUs = 1;
+export const findWorkVUs = 1;

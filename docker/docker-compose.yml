@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  k6:
+    build: .
+    volumes:
+      - ./reports:/app/reports
+      - ./tests:/app/tests
+      - ./utils:/app/utils
+      - ./config:/app/config
+    environment:
+      - USER_ID=${USER_ID:-1778}
+      - FREELANCER_ID=${FREELANCER_ID:-6514}
+      - SESSION_ID=${SESSION_ID:-5v548mmtqmuvs0pli4qp4fir0b}
+    command: run tests/load/globalSourcing.js
+
+  k6-smoke:
+    build: .
+    volumes:
+      - ./reports:/app/reports
+      - ./tests:/app/tests
+      - ./utils:/app/utils
+      - ./config:/app/config
+    environment:
+      - USER_ID=${USER_ID:-1778}
+      - FREELANCER_ID=${FREELANCER_ID:-6514}
+      - SESSION_ID=${SESSION_ID:-5v548mmtqmuvs0pli4qp4fir0b}
+    command: run tests/smoke/basic-validation.js
+
+  k6-stress:
+    build: .
+    volumes:
+      - ./reports:/app/reports
+      - ./tests:/app/tests
+      - ./utils:/app/utils
+      - ./config:/app/config
+    environment:
+      - USER_ID=${USER_ID:-1778}
+      - FREELANCER_ID=${FREELANCER_ID:-6514}
+      - SESSION_ID=${SESSION_ID:-5v548mmtqmuvs0pli4qp4fir0b}
+    command: run tests/stress/breaking-point.js
