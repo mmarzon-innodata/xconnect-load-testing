@@ -1,6 +1,6 @@
 # K6 Performance Testing Suite
 
-A comprehensive K6 performance testing framework for the Synergy Freelancer platform, converted from JMeter tests with enhanced modularity and Docker support.
+A K6 performance testing framework for the InnodataX Freelancer platform, converted from JMeter tests with enhanced modularity and Docker support.
 
 ## 🚀 Quick Start
 
@@ -446,7 +446,7 @@ k6 run --threshold http_req_duration=p(95)<8000 tests/progressive/ramp-to-1000.j
 
 ## 📄 License
 
-This project is part of the Synergy Freelancer platform testing suite.
+This project is part of the InnodataX Freelancer platform testing suite.
 
 ---
 
@@ -466,3 +466,9 @@ This project is part of the Synergy Freelancer platform testing suite.
 - **Capacity planning**: Data-driven insights for infrastructure planning
 
 This makes the K6 testing suite more comprehensive and provides better insights into system performance characteristics at different load levels!
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team
