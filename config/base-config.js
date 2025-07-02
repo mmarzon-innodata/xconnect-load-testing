@@ -1,7 +1,7 @@
 // Global parameters (same as JMeter)
 export const baseUrl = 'https://synergy-profile.innodata.com';
-export const userId = __ENV.USER_ID || '1778';
-export const freelanceId = __ENV.FREELANCER_ID || '6514';
+export const userId = __ENV.USER_ID || '49223';
+export const freelanceId = __ENV.FREELANCER_ID || '37168';
 export const sessionId = __ENV.SESSION_ID || '5v548mmtqmuvs0pli4qp4fir0b';
 
 // Define ramping VUS for expected load for specific scenarios

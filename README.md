@@ -1,6 +1,6 @@
 # K6 Performance Testing Suite
 
-A K6 performance testing framework for the InnoX platform, converted from JMeter tests with enhanced modularity and Docker support.
+A comprehensive K6 performance testing framework for the Synergy Freelancer platform, converted from JMeter tests with enhanced modularity and Docker support.
 
 ## 🚀 Quick Start
 
@@ -19,18 +19,22 @@ k6 run tests/smoke/basic-validation.js
 
 # Run full load test
 k6 run tests/load/globalSourcing.js
+
+# Run progressive load test (250 → 500 → 750 → 1000 VUs)
+./scripts/run-progressive-tests.sh
 ```
 
 ## 📁 Project Structure
 
 ```
-innoX-performance-tests/
+k6-performance-tests/
 ├── 📋 tests/
 │   ├── smoke/          # Basic validation tests (1 user, 30s)
 │   ├── load/           # Normal load simulation (realistic scenarios)
 │   ├── stress/         # Breaking point analysis (up to 200+ users)
 │   ├── spike/          # Traffic surge testing (sudden load spikes)
-│   └── endurance/      # Long-term stability (1+ hour tests)
+│   ├── endurance/      # Long-term stability (1+ hour tests)
+│   └── progressive/    # Progressive load tests (250→500→750→1000 VUs)
 ├── 🔧 utils/           # Shared utilities and helpers
 │   ├── scenarios/      # Modular test scenarios
 │   ├── metrics.js      # Custom metrics and reporting
@@ -38,17 +42,25 @@ innoX-performance-tests/
 │   ├── data-loader.js  # CSV data and file handling
 │   ├── headers.js      # HTTP headers configuration
 │   ├── session.js      # Session and cookie management
-│   └── reporting.js    # Report generation utilities
+│   ├── reporting.js    # Report generation utilities
+│   └── stage-reporting.js # Progressive load reporting
 ├── ⚙️  config/         # Environment configurations
 │   ├── base-config.js  # Global parameters and VU settings
 │   └── test-options.js # Test execution scenarios
 ├── 📊 reports/         # Generated test reports (auto-created)
+│   └── progressive/    # Progressive load test reports
 ├── 🐳 docker/          # Container configurations
 │   ├── Dockerfile      # K6 container setup
 │   └── docker-compose.yml # Multi-service orchestration
 ├── 📚 docs/            # Comprehensive documentation
 │   ├── README.md       # Detailed usage guide
-│   └── SCENARIOS.md    # Test scenario documentation
+│   ├── SCENARIOS.md    # Test scenario documentation
+│   ├── CONFIGURATION.md # Configuration guide
+│   ├── RUNNING_TESTS.md # Test execution guide
+│   └── PROGRESSIVE_TESTING.md # Progressive load testing guide
+├── 🔧 scripts/         # Automation scripts
+│   ├── run-progressive-tests.sh   # Linux/macOS progressive tests
+│   └── run-progressive-tests.bat  # Windows progressive tests
 ├── .env.example        # Environment variables template
 └── README.md           # This file
 ```
@@ -84,6 +96,12 @@ innoX-performance-tests/
 - **Load**: 20 users for 1+ hour
 - **Use Case**: Memory leaks, resource degradation detection
 - **Command**: `k6 run tests/endurance/long-term-stability.js`
+
+### 6. **Progressive Tests** (`tests/progressive/`) ⭐ **NEW**
+**Purpose**: Progressive load testing from 250 → 500 → 750 → 1000 VUs
+- **Load**: Gradual increase through multiple stages
+- **Use Case**: Find performance degradation points, capacity planning
+- **Command**: `./scripts/run-progressive-tests.sh`
 
 ## ⚙️ Configuration
 
@@ -137,6 +155,22 @@ k6 run tests/spike/traffic-surge.js
 
 # Run endurance tests for stability
 k6 run tests/endurance/long-term-stability.js
+
+# Run progressive load tests (250→500→750→1000 VUs)
+./scripts/run-progressive-tests.sh
+```
+
+#### Progressive Load Testing ⭐ **NEW**
+```bash
+# Automated progressive testing
+./scripts/run-progressive-tests.sh    # Linux/macOS
+scripts\run-progressive-tests.bat     # Windows
+
+# Manual progressive testing
+k6 run tests/progressive/ramp-to-1000.js
+
+# Stage comparison testing
+k6 run tests/progressive/stage-comparison.js
 ```
 
 #### Advanced Options
@@ -149,6 +183,9 @@ k6 run -e K6_SCENARIO=userProfile tests/load/globalSourcing.js
 
 # Run with custom VUs and duration
 k6 run --vus 10 --duration 5m tests/load/globalSourcing.js
+
+# Custom VU progression
+k6 run --stage 2m:250,5m:250,2m:500,5m:500,2m:750,5m:750,2m:1000,10m:1000,3m:0 tests/load/globalSourcing.js
 
 # Generate detailed output
 k6 run --out json=results.json tests/load/globalSourcing.js
@@ -214,6 +251,9 @@ docker-compose down
 
 #### Custom Docker Commands
 ```bash
+# Run progressive tests in Docker
+docker-compose run k6 run tests/progressive/ramp-to-1000.js
+
 # Run with custom test file
 docker-compose run k6 run tests/spike/traffic-surge.js
 
@@ -228,8 +268,21 @@ docker run --rm -v $(pwd):/app grafana/k6:latest run /app/tests/smoke/basic-vali
 
 ### Automatic Reports
 - HTML reports are generated in `reports/` directory
+- Progressive load reports in `reports/progressive/`
 - Filename format: `summary_YYYYMMDD_HHMMSS.html`
 - Console output shows real-time metrics
+
+### Progressive Load Reports ⭐ **NEW**
+```bash
+# Generated files for progressive tests:
+reports/progressive/
+├── progressive_ramp_YYYYMMDD_HHMMSS.html    # Visual stage breakdown
+├── progressive_ramp_YYYYMMDD_HHMMSS.json    # Detailed metrics
+├── stage_comparison_YYYYMMDD_HHMMSS.json    # Stage comparison data
+├── stage_summary_YYYYMMDD_HHMMSS.json       # Stage performance summary
+├── stage_breakdown_YYYYMMDD_HHMMSS.txt      # Text summary
+└── test_summary_YYYYMMDD_HHMMSS.md          # Test documentation
+```
 
 ### Custom Output Formats
 ```bash
@@ -256,6 +309,9 @@ cat results.json | jq '.metrics.http_req_duration'
 
 # Extract specific metrics
 cat results.json | jq '.metrics.http_req_failed.values.rate'
+
+# Progressive load analysis
+cat reports/progressive/stage_summary_*.json | jq '.performance'
 ```
 
 ## 🔧 Troubleshooting
@@ -287,6 +343,9 @@ cat results.json | jq '.metrics.http_req_failed.values.rate'
 
 # Issue: High error rates
 # Solution: Check thresholds in config/test-options.js
+
+# Issue: Progressive test failures
+# Solution: Start with lower VU counts and gradually increase
 ```
 
 ### Debug Mode
@@ -299,6 +358,9 @@ k6 run --http-debug tests/load/globalSourcing.js
 
 # Run single iteration for debugging
 k6 run --iterations 1 tests/load/globalSourcing.js
+
+# Debug progressive tests with reduced load
+k6 run --stage 1m:50,2m:50,1m:100,2m:100,1m:0 tests/progressive/ramp-to-1000.js
 ```
 
 ## 📈 Performance Thresholds
@@ -313,10 +375,22 @@ thresholds: {
 }
 ```
 
+### Progressive Load Thresholds
+```javascript
+// Stage-specific thresholds for progressive tests
+'http_req_duration{stage:250}': ['p(95)<3000'],   // 250 VUs: 95% under 3s
+'http_req_duration{stage:500}': ['p(95)<5000'],   // 500 VUs: 95% under 5s
+'http_req_duration{stage:750}': ['p(95)<7000'],   // 750 VUs: 95% under 7s
+'http_req_duration{stage:1000}': ['p(95)<10000'], // 1000 VUs: 95% under 10s
+```
+
 ### Custom Thresholds
 ```bash
 # Override thresholds via command line
 k6 run --threshold http_req_duration=p(95)<2000 tests/load/globalSourcing.js
+
+# Progressive load with custom thresholds
+k6 run --threshold http_req_duration=p(95)<8000 tests/progressive/ramp-to-1000.js
 ```
 
 ## 🚀 Best Practices
@@ -324,21 +398,31 @@ k6 run --threshold http_req_duration=p(95)<2000 tests/load/globalSourcing.js
 ### Test Execution Order
 1. **Start with smoke tests** - Verify basic functionality
 2. **Run load tests** - Establish baseline performance
-3. **Execute stress tests** - Find breaking points
-4. **Perform spike tests** - Test surge handling
-5. **Run endurance tests** - Check long-term stability
+3. **Execute progressive tests** - Find performance degradation points ⭐ **NEW**
+4. **Perform stress tests** - Find breaking points
+5. **Run spike tests** - Test surge handling
+6. **Execute endurance tests** - Check long-term stability
+
+### Progressive Load Testing Strategy ⭐ **NEW**
+1. **Start Conservative** - Begin with lower VU counts (100-250)
+2. **Gradual Progression** - Use reasonable increments (2x max)
+3. **Hold Steady** - Allow time at each level for stabilization
+4. **Monitor Closely** - Watch for performance degradation points
+5. **Document Results** - Track capacity limits for planning
 
 ### Monitoring
 - Monitor system resources during tests
 - Check application logs for errors
 - Review database performance metrics
 - Monitor network utilization
+- Track progressive load performance trends ⭐ **NEW**
 
 ### Data Management
 - Use realistic test data
 - Rotate test data to avoid caching effects
 - Clean up test data after runs
 - Backup important test results
+- Archive progressive load reports for trending ⭐ **NEW**
 
 ## 📚 Additional Resources
 
@@ -347,6 +431,9 @@ k6 run --threshold http_req_duration=p(95)<2000 tests/load/globalSourcing.js
 - [Performance Testing Best Practices](https://k6.io/docs/testing-guides/)
 - [Project Documentation](docs/README.md)
 - [Scenario Details](docs/SCENARIOS.md)
+- [Configuration Guide](docs/CONFIGURATION.md)
+- [Running Tests Guide](docs/RUNNING_TESTS.md)
+- [Progressive Testing Guide](docs/PROGRESSIVE_TESTING.md) ⭐ **NEW**
 
 ## 🤝 Contributing
 
@@ -355,13 +442,27 @@ k6 run --threshold http_req_duration=p(95)<2000 tests/load/globalSourcing.js
 3. Update documentation for new features
 4. Test changes with smoke tests first
 5. Maintain backward compatibility
+6. Document progressive load test configurations ⭐ **NEW**
 
 ## 📄 License
 
-This project is part of the InnoX platform testing suite.
+This project is part of the Synergy Freelancer platform testing suite.
 
 ---
 
-**Framework Version**: 1.0  
-**Documentation**: [Complete Docs](docs/README.md)  
-**Maintained By**: Innodata QA Team
+## 🆕 What's New in This Version
+
+### Progressive Load Testing
+- **New test type**: Progressive load tests (250 → 500 → 750 → 1000 VUs)
+- **Automated scripts**: Easy execution with `run-progressive-tests.sh/bat`
+- **Stage reporting**: Detailed breakdown of performance at each VU level
+- **Comparison testing**: Individual stage tests for direct comparison
+- **Enhanced documentation**: Complete guide for progressive testing
+
+### Enhanced Reporting
+- **Stage-specific metrics**: Track performance at each load level
+- **Visual breakdowns**: HTML reports with stage analysis
+- **Trend analysis**: Compare performance across VU levels
+- **Capacity planning**: Data-driven insights for infrastructure planning
+
+This makes the K6 testing suite more comprehensive and provides better insights into system performance characteristics at different load levels!
