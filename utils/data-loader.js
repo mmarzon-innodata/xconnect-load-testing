@@ -3,7 +3,7 @@ import { SharedArray } from 'k6/data';
 // Load CSV files from local data directory with error handling
 export const searchTerms = new SharedArray('searchTerms', function() {
     try {
-        return open('./tests/data/search_terms.csv')
+        return open('../tests/data/search_terms.csv')
             .split('\n')
             .map(line => line.trim())
             .filter(line => line.length > 0); // Filter out empty lines
@@ -16,7 +16,7 @@ export const searchTerms = new SharedArray('searchTerms', function() {
 
 export const jobs = new SharedArray('jobs', function() {
     try {
-        return open('./tests/data/jobs.csv')
+        return open('../tests/data/jobs.csv')
             .split('\n')
             .map(line => line.trim())
             .filter(line => line.length > 0); // Filter out empty lines
@@ -35,11 +35,11 @@ export const preloadedFiles = {
 
 // Try to load files from multiple possible locations
 const possiblePhotoPaths = [
-    './tests/data/uploads/Glowing Violet Prism_simple_compose.png'
+    '../tests/data/uploads/Glowing Violet Prism_simple_compose.png'
 ];
 
 const possibleDocumentPaths = [
-    './tests/data/uploads/[Marvin_Marzon] CV 2025.pdf'
+    '../tests/data/uploads/[Marvin_Marzon] CV 2025.pdf'
 ];
 
 // Try to load photo file from multiple locations
