@@ -1,6 +1,6 @@
 # K6 Performance Testing Suite
 
-A comprehensive K6 performance testing framework for the InnoX platform, converted from JMeter tests with enhanced modularity and Docker support.
+A K6 performance testing framework for the InnoX platform, converted from JMeter tests with enhanced modularity and Docker support.
 
 ## 🚀 Quick Start
 
