@@ -339,3 +339,9 @@ k6 run --http-debug tests/load/100vu-test.js
 ```
 
 This 100 VU test provides a perfect balance between meaningful load testing and system stability, making it ideal for regular performance validation and monitoring.
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team

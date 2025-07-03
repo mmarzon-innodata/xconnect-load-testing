@@ -518,3 +518,9 @@ k6 run --threshold http_req_duration=p(95)<${RESPONSE_TIME_95} tests/load/global
 5. **Tool Updates**: Keep K6 and dependencies current
 
 This comprehensive guide should help you effectively run and manage your K6 performance tests across various scenarios and environments.
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team

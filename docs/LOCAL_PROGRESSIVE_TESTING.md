@@ -1,6 +1,6 @@
 # Local Progressive Load Testing Guide
 
-This guide covers running progressive load tests locally from 100 → 250 → 500 → 750 → 1000 VUs with unlimited capacity.
+This guide covers running progressive load tests locally from 100 → 250 → 500 → 750 → 1000 VUs with unlimited capacity and comprehensive scenario coverage.
 
 ## 🎯 Overview
 
@@ -10,6 +10,7 @@ Local progressive testing provides:
 - **No Costs** - Free testing without cloud limitations
 - **Detailed Reports** - HTML, JSON, and CSV outputs
 - **Real-time Monitoring** - Console output during execution
+- **Comprehensive Scenarios** - All profile and job scenarios included
 
 ## 📊 Test Configuration
 
@@ -22,6 +23,50 @@ Phase 4: 750 VUs  (7.5x - 12 minutes)
 Phase 5: 1000 VUs (10x - 16 minutes)
 Total: ~75 minutes (including wait times)
 ```
+
+### Comprehensive Scenario Coverage
+
+#### Profile Scenarios (All Included)
+- ✅ **userProfileLanding** - Core profile page access
+- ✅ **updatePositionTitle** - Profile updates
+- ✅ **uploadPhoto** - Photo upload functionality
+- ✅ **seePublicView** - Public profile viewing
+- ✅ **updateProfileOverview** - Profile overview updates
+- ✅ **manageLanguage** - Language management
+- ✅ **updateWorkPreference** - Work preference updates
+- ✅ **addEducation** - Education management
+- ✅ **updateBankInfo** - Bank information updates
+- ✅ **addDocuments** - Document upload and management
+- ✅ **saveToICAP** - ICAP system integration
+
+#### Job Scenarios (All Included)
+- ✅ **findWorkLanding** - Job dashboard with AJAX calls
+- ✅ **searchJobs** - Job search functionality
+- ✅ **getJobInfo** - Job information retrieval
+- ✅ **applyJob** - Job application submission
+- ✅ **saveJob** - Job saving functionality
+
+### Scenario Distribution by Phase
+
+#### Phase 1 (100 VUs) - Balanced Load
+- **Profile Scenarios**: 60% (comprehensive coverage)
+- **Job Scenarios**: 40% (moderate job activity)
+
+#### Phase 2 (250 VUs) - Moderate Load
+- **Profile Scenarios**: 55% (slightly reduced)
+- **Job Scenarios**: 45% (increased job activity)
+
+#### Phase 3 (500 VUs) - Job-Heavy Load
+- **Profile Scenarios**: 45% (reduced for performance)
+- **Job Scenarios**: 55% (job search focused)
+
+#### Phase 4 (750 VUs) - Search-Heavy Stress
+- **Profile Scenarios**: 35% (minimal profile operations)
+- **Job Scenarios**: 65% (heavy job search load)
+
+#### Phase 5 (1000 VUs) - Maximum Stress
+- **Profile Scenarios**: 30% (essential operations only)
+- **Job Scenarios**: 70% (maximum job search stress)
 
 ### System Requirements
 - **RAM**: 8GB+ recommended for 1000 VUs
@@ -70,7 +115,35 @@ k6 run tests/local/progressive-750vu.js
 k6 run tests/local/progressive-1000vu.js
 ```
 
-### Method 3: Custom Execution
+### Method 3: All Phases with Individual Reports
+
+#### Linux/macOS:
+```bash
+# Run all phases individually (each with HTML report)
+./scripts/run-all-progressive-phases.sh
+```
+
+#### Windows:
+```cmd
+# Run all phases individually (each with HTML report)
+scripts\run-all-progressive-phases.bat
+```
+
+### Method 4: Quick Testing
+
+#### Linux/macOS:
+```bash
+# Quick testing with shorter durations
+./scripts/run-quick-progressive.sh
+```
+
+#### Windows:
+```cmd
+# Quick testing with shorter durations
+scripts\run-quick-progressive.bat
+```
+
+### Method 5: Custom Execution
 
 #### With Custom Output:
 ```bash
@@ -114,6 +187,15 @@ reports/progressive-local/
 └── summary_YYYYMMDD_HHMMSS.html          # Visual reports
 ```
 
+### HTML Reports (Individual Phases)
+```
+summary_phase1_100vu_YYYYMMDD_HHMMSS.html
+summary_phase2_250vu_YYYYMMDD_HHMMSS.html
+summary_phase3_500vu_YYYYMMDD_HHMMSS.html
+summary_phase4_750vu_YYYYMMDD_HHMMSS.html
+summary_phase5_1000vu_YYYYMMDD_HHMMSS.html
+```
+
 ### Performance Analysis
 
 #### Extract Key Metrics:
@@ -150,16 +232,19 @@ done
 - Error rate < 5%
 - 95th percentile < 3 seconds
 - Linear scaling with VU increase
+- All scenarios executing successfully
 
 #### ⚠️ **Good Performance**
 - Error rate < 10%
 - 95th percentile < 5 seconds
 - Manageable degradation
+- Most scenarios executing successfully
 
 #### ❌ **Needs Attention**
 - Error rate > 20%
 - 95th percentile > 10 seconds
 - Significant performance drops
+- Scenario failures
 
 ## ⚙️ Customization
 
@@ -177,6 +262,19 @@ export const options = {
     ],
     // ... rest of config
 };
+```
+
+### Adjust Scenario Distribution
+
+```javascript
+// Example: More profile-focused load for Phase 1
+if (rand < 0.70) {
+    // 70% profile scenarios instead of 60%
+    // Profile scenario selection...
+} else {
+    // 30% job scenarios instead of 40%
+    // Job scenario selection...
+}
 ```
 
 ### Adjust Thresholds
@@ -199,12 +297,22 @@ thresholds: {
 
 ```javascript
 // Different scenario distribution per phase
-if (rand < 0.6) {          // 60% profile operations
-    userProfileLanding(baseUrl, cookies);
-} else if (rand < 0.8) {   // 20% search operations
-    searchJobs(baseUrl, cookies);
-} else {                   // 20% other operations
-    findWorkLanding(baseUrl, cookies);
+switch(phase) {
+    case 1: // 100 VUs - Profile heavy
+        profileHeavyScenarios();
+        break;
+    case 2: // 250 VUs - Mixed load
+        mixedScenarios(); 
+        break;
+    case 3: // 500 VUs - Job heavy
+        jobHeavyScenarios();
+        break;
+    case 4: // 750 VUs - Search heavy
+        searchHeavyScenarios();
+        break;
+    case 5: // 1000 VUs - Maximum stress
+        maxStressScenarios();
+        break;
 }
 ```
 
@@ -265,6 +373,13 @@ k6 run --http-timeout 60s tests/local/progressive-250vu.js
 k6 run --stage 2m:100,3m:100,2m:0 tests/local/progressive-250vu.js
 ```
 
+#### Scenario Failures
+```bash
+# Symptoms: Specific scenarios failing consistently
+# Solution: Check data files and session credentials
+k6 run --iterations 1 --vus 1 tests/local/progressive-100vu.js  # Debug mode
+```
+
 ### Debug Techniques
 
 #### Resource Monitoring
@@ -284,6 +399,13 @@ k6 run --verbose tests/local/progressive-100vu.js 2>&1 | tee k6_profile.log
 
 # Analyze log for bottlenecks
 grep -i "error\|timeout\|fail" k6_profile.log
+```
+
+#### Scenario Testing
+```bash
+# Test individual scenarios
+k6 run --iterations 1 --vus 1 -e K6_SCENARIO=userProfile tests/load/globalSourcing.js
+k6 run --iterations 1 --vus 1 -e K6_SCENARIO=searchJobs tests/load/globalSourcing.js
 ```
 
 ## 📊 Integration with Monitoring
@@ -316,12 +438,14 @@ k6 run --out csv=metrics.csv tests/local/progressive-750vu.js
 3. **Disk Space**: Ensure sufficient space for reports
 4. **Background Processes**: Close unnecessary applications
 5. **Test Environment**: Verify target system is ready
+6. **Data Files**: Ensure CSV files and uploads are available
 
 ### During Testing
 1. **Monitor Resources**: Watch system performance
 2. **Network Stability**: Ensure connection remains stable
 3. **Don't Interrupt**: Let tests complete for accurate results
 4. **Log Issues**: Note any system warnings or errors
+5. **Scenario Coverage**: Verify all scenarios are executing
 
 ### Post-Test Analysis
 1. **Review All Reports**: Check HTML, JSON, and CSV outputs
@@ -329,5 +453,34 @@ k6 run --out csv=metrics.csv tests/local/progressive-750vu.js
 3. **Identify Bottlenecks**: Find performance degradation points
 4. **Document Results**: Save findings for future reference
 5. **Plan Next Steps**: Determine optimization strategies
+6. **Scenario Analysis**: Review which scenarios performed best/worst
 
-This local progressive testing approach gives you complete control and unlimited capacity to thoroughly test your system's performance characteristics!
+## 📈 Scenario Performance Analysis
+
+### Profile Scenario Performance
+- **userProfileLanding**: Baseline performance indicator
+- **updatePositionTitle**: Simple update operations
+- **uploadPhoto**: File upload performance
+- **seePublicView**: Read-only operations
+- **updateProfileOverview**: Text update operations
+- **manageLanguage**: Complex CRUD operations
+- **updateWorkPreference**: Form submission performance
+- **addEducation**: Multi-step operations
+- **updateBankInfo**: Sensitive data operations
+- **addDocuments**: File upload with validation
+- **saveToICAP**: External system integration
+
+### Job Scenario Performance
+- **findWorkLanding**: Complex dashboard with AJAX
+- **searchJobs**: Search performance with pagination
+- **getJobInfo**: JSON API performance
+- **applyJob**: Application submission
+- **saveJob**: Simple save operations
+
+This comprehensive local progressive testing approach gives you complete control and unlimited capacity to thoroughly test your system's performance characteristics across all scenarios!
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team

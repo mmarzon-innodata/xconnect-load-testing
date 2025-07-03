@@ -153,3 +153,9 @@ All scenarios include comprehensive error handling:
 - Response validation
 - Graceful degradation
 - Detailed logging for debugging
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team

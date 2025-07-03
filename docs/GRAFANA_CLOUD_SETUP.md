@@ -297,3 +297,9 @@ docker exec k6-grafana grafana-cli admin export-dashboard
 ```
 
 This setup gives you the perfect combination of local real-time monitoring with comprehensive cloud reporting and analysis capabilities!
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team

@@ -296,3 +296,9 @@ k6 run --http-timeout 60s tests/progressive/ramp-to-1000.js
 ```
 
 This progressive testing approach gives you comprehensive insights into your system's performance characteristics at different load levels, helping you make informed decisions about capacity planning and performance optimization.
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team

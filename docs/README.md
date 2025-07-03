@@ -127,3 +127,9 @@ Test reports are automatically generated in the `reports/` directory with timest
 3. Use appropriate test data for your environment
 4. Review reports after each test run
 5. Gradually increase load to find optimal performance points
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team

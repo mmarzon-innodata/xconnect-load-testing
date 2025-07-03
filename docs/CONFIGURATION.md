@@ -503,3 +503,9 @@ export K6_DNS_SELECT=first
 ```
 
 This comprehensive configuration guide should help you customize the K6 performance tests for your specific needs and environments.
+
+---
+
+**Framework Version**: 1.0  
+**Documentation**: [Complete Docs](docs/README.md)  
+**Maintained By**: Innodata QA Team
