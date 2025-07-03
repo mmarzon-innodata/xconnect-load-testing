@@ -57,60 +57,78 @@ export const options = {
 
 const cookies = getCookies(sessionId);
 
-export default function() {
-    // Comprehensive scenario execution for 1000 VUs - Maximum stress test
-    const rand = Math.random();
+// Profile scenario execution function (minimal for maximum load)
+function executeProfileScenario() {
+    const profileRand = Math.random();
     
-    // Profile scenarios (30% of traffic - minimal for maximum load)
-    if (rand < 0.06) {
-        // 6% - Core profile operations
+    if (profileRand < 0.20) {
+        // 20% - Core profile operations
         userProfileLanding(baseUrl, cookies);
-    } else if (rand < 0.12) {
-        // 6% - Profile updates
+    } else if (profileRand < 0.40) {
+        // 20% - Profile updates
         updatePositionTitle(baseUrl, cookies, userId);
-    } else if (rand < 0.15) {
-        // 3% - Photo upload
+    } else if (profileRand < 0.50) {
+        // 10% - Photo upload
         uploadPhoto(baseUrl, cookies);
-    } else if (rand < 0.18) {
-        // 3% - Public view
+    } else if (profileRand < 0.60) {
+        // 10% - Public view
         seePublicView(baseUrl, cookies, freelanceId);
-    } else if (rand < 0.21) {
-        // 3% - Profile overview
+    } else if (profileRand < 0.70) {
+        // 10% - Profile overview
         updateProfileOverview(baseUrl, cookies, userId);
-    } else if (rand < 0.24) {
-        // 3% - Language management
+    } else if (profileRand < 0.80) {
+        // 10% - Language management
         manageLanguage(baseUrl, cookies, freelanceId);
-    } else if (rand < 0.27) {
-        // 3% - Work preferences
+    } else if (profileRand < 0.90) {
+        // 10% - Work preferences
         updateWorkPreference(baseUrl, cookies, freelanceId);
-    } else if (rand < 0.28) {
-        // 1% - Education
+    } else if (profileRand < 0.93) {
+        // 3% - Education
         addEducation(baseUrl, cookies, freelanceId);
-    } else if (rand < 0.29) {
-        // 1% - Bank info
+    } else if (profileRand < 0.96) {
+        // 3% - Bank info
         updateBankInfo(baseUrl, cookies, freelanceId);
-    } else if (rand < 0.30) {
-        // 1% - Documents (very minimal)
+    } else if (profileRand < 0.98) {
+        // 2% - Documents (very minimal)
         addDocuments(baseUrl, cookies, freelanceId);
+    } else {
+        // 2% - Save to ICAP
+        saveToICAP(baseUrl, cookies, freelanceId);
     }
-    // Skip ICAP for maximum load testing
+}
+
+// Job scenario execution function (maximum job search stress)
+function executeJobScenario() {
+    const jobRand = Math.random();
     
-    // Job scenarios (70% of traffic - maximum job search stress)
-    else if (rand < 0.50) {
-        // 20% - Find work dashboard
+    if (jobRand < 0.29) {
+        // 29% - Find work dashboard
         findWorkLanding(baseUrl, cookies);
-    } else if (rand < 0.80) {
-        // 30% - Job search (maximum load)
+    } else if (jobRand < 0.71) {
+        // 42% - Job search (maximum load)
         searchJobs(baseUrl, cookies);
-    } else if (rand < 0.93) {
-        // 13% - Job info
+    } else if (jobRand < 0.90) {
+        // 19% - Job info
         getJobInfo(baseUrl, cookies);
-    } else if (rand < 0.97) {
-        // 4% - Apply for job
+    } else if (jobRand < 0.96) {
+        // 6% - Apply for job
         applyJob(baseUrl, cookies);
     } else {
-        // 3% - Save job
+        // 4% - Save job
         saveJob(baseUrl, cookies);
+    }
+}
+
+export default function() {
+    // Phase 5: 1000 VUs - Maximum stress test (30% Profile, 70% Jobs)
+    const rand = Math.random();
+    
+    if (rand < 0.30) {
+        // 30% - Profile scenarios (minimal for maximum load)
+        executeProfileScenario();
+    } else {
+        // 70% - Job scenarios (maximum job search stress)
+        executeJobScenario();
     }
 }
 
