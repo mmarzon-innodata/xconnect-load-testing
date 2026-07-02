@@ -429,20 +429,24 @@ k6 run --threshold http_req_duration=p(95)<8000 tests/progressive/ramp-to-1000.j
 - [K6 Documentation](https://k6.io/docs/)
 - [K6 Examples](https://github.com/grafana/k6/tree/master/examples)
 - [Performance Testing Best Practices](https://k6.io/docs/testing-guides/)
-- [Project Documentation](docs/README.md)
+- [Documentation Index](docs/README.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Test Strategy](docs/TEST_STRATEGY.md)
 - [Scenario Details](docs/SCENARIOS.md)
 - [Configuration Guide](docs/CONFIGURATION.md)
 - [Running Tests Guide](docs/RUNNING_TESTS.md)
-- [Progressive Testing Guide](docs/PROGRESSIVE_TESTING.md) ⭐ **NEW**
+- [SLAs and Benchmarks](docs/SLAS_AND_BENCHMARKS.md)
+- [Observability](docs/OBSERVABILITY.md)
+- [Integration Guide](docs/INTEGRATION.md)
+- [Contributing](docs/CONTRIBUTING.md)
+- [Governance](docs/GOVERNANCE.md)
+- [Security](docs/SECURITY.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Glossary](docs/GLOSSARY.md)
 
 ## 🤝 Contributing
 
-1. Follow the modular structure
-2. Add new scenarios to appropriate files
-3. Update documentation for new features
-4. Test changes with smoke tests first
-5. Maintain backward compatibility
-6. Document progressive load test configurations ⭐ **NEW**
+See [Contributing Guide](docs/CONTRIBUTING.md) for detailed guidelines.
 
 ## 📄 License
 
@@ -450,25 +454,8 @@ This project is part of the InnodataX Freelancer platform testing suite.
 
 ---
 
-## 🆕 What's New in This Version
+## Version
 
-### Progressive Load Testing
-- **New test type**: Progressive load tests (250 → 500 → 750 → 1000 VUs)
-- **Automated scripts**: Easy execution with `run-progressive-tests.sh/bat`
-- **Stage reporting**: Detailed breakdown of performance at each VU level
-- **Comparison testing**: Individual stage tests for direct comparison
-- **Enhanced documentation**: Complete guide for progressive testing
-
-### Enhanced Reporting
-- **Stage-specific metrics**: Track performance at each load level
-- **Visual breakdowns**: HTML reports with stage analysis
-- **Trend analysis**: Compare performance across VU levels
-- **Capacity planning**: Data-driven insights for infrastructure planning
-
-This makes the K6 testing suite more comprehensive and provides better insights into system performance characteristics at different load levels!
-
----
-
-**Framework Version**: 1.0  
-**Documentation**: [Complete Docs](docs/README.md)  
+**Framework Version**: 2.0  
+**Documentation**: [Documentation Index](docs/README.md)  
 **Maintained By**: Innodata QA Team

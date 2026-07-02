@@ -1,135 +1,92 @@
-# K6 Performance Testing Suite
+# Documentation Index
 
-## Overview
-This is a comprehensive K6 performance testing suite for the Synergy Freelancer platform, restructured from the original JMeter tests.
-
-## Directory Structure
-
-```
-k6-performance-tests/
-├── 📋 tests/
-│   ├── smoke/          # Basic validation tests
-│   ├── load/           # Normal load simulation
-│   ├── stress/         # Breaking point analysis
-│   ├── spike/          # Traffic surge testing
-│   └── endurance/      # Long-term stability
-├── 🔧 utils/           # Shared utilities and helpers
-├── ⚙️  config/         # Environment configurations
-├── 📊 reports/         # Generated test reports
-├── 🐳 docker/          # Container configurations
-└── 📚 docs/            # Comprehensive documentation
-```
-
-## Test Types
-
-### Smoke Tests (`tests/smoke/`)
-- **Purpose**: Basic validation that the system works
-- **Load**: 1 user for 30 seconds
-- **Usage**: `k6 run tests/smoke/basic-validation.js`
-
-### Load Tests (`tests/load/`)
-- **Purpose**: Normal expected load simulation
-- **Load**: Various scenarios with realistic user counts
-- **Usage**: `k6 run tests/load/globalSourcing.js`
-
-### Stress Tests (`tests/stress/`)
-- **Purpose**: Find the breaking point of the system
-- **Load**: Gradually increase to 200+ users
-- **Usage**: `k6 run tests/stress/breaking-point.js`
-
-### Spike Tests (`tests/spike/`)
-- **Purpose**: Test sudden traffic surges
-- **Load**: Sudden spike from 5 to 100 users
-- **Usage**: `k6 run tests/spike/traffic-surge.js`
-
-### Endurance Tests (`tests/endurance/`)
-- **Purpose**: Long-term stability testing
-- **Load**: 20 users for 1 hour
-- **Usage**: `k6 run tests/endurance/long-term-stability.js`
-
-## Configuration
-
-### Environment Variables
-- `USER_ID`: User ID for testing (default: 1778)
-- `FREELANCER_ID`: Freelancer ID for testing (default: 6514)
-- `SESSION_ID`: Session ID for testing (default: 5v548mmtqmuvs0pli4qp4fir0b)
-- `K6_SCENARIO`: Specific scenario to run
-
-### Test Data
-- Place CSV files in the appropriate directories
-- Update file paths in `utils/data-loader.js` as needed
-
-## Running Tests
-
-### Basic Usage
-```bash
-# Run smoke tests
-k6 run tests/smoke/basic-validation.js
-
-# Run load tests
-k6 run tests/load/globalSourcing.js
-
-# Run with custom environment variables
-k6 run -e USER_ID=1234 -e FREELANCER_ID=5678 tests/load/globalSourcing.js
-
-# Run specific scenario
-k6 run -e K6_SCENARIO=userProfile tests/load/globalSourcing.js
-```
-
-### Available Scenarios
-- `userProfile` - User profile landing page
-- `updateProfile` - Update position title
-- `uploadPhoto` - Photo upload functionality
-- `publicView` - Public profile view
-- `profileOverview` - Profile overview update
-- `language` - Language management
-- `workPreference` - Work preference updates
-- `education` - Education management
-- `bankInfo` - Bank information updates
-- `documents` - Document management
-- `saveICAP` - Save to ICAP
-- `findWork` - Find work dashboard
-- `searchJobs` - Job search functionality
-- `jobInfo` - Job information retrieval
-- `applyJob` - Job application
-- `saveJob` - Save job functionality
-
-## Reports
-Test reports are automatically generated in the `reports/` directory with timestamps.
-
-## Utilities
-
-### Metrics (`utils/metrics.js`)
-- Custom metrics for tracking performance
-- Timestamp generation for reports
-
-### Validation (`utils/validation.js`)
-- Common validation functions
-- Status code checks
-- Content validation
-
-### Data Loading (`utils/data-loader.js`)
-- CSV file loading with fallback data
-- File preloading for uploads
-
-### Session Management (`utils/session.js`)
-- Cookie management
-- Session handling utilities
-
-### Scenarios (`utils/scenarios/`)
-- Modular scenario functions
-- Profile-related scenarios
-- Job-related scenarios
-
-## Best Practices
-1. Always run smoke tests before load tests
-2. Monitor system resources during stress tests
-3. Use appropriate test data for your environment
-4. Review reports after each test run
-5. Gradually increase load to find optimal performance points
+The xConnect Load Testing Framework documentation is organized into modular documents covering architecture, strategy, execution, governance, and operations.
 
 ---
 
-**Framework Version**: 1.0  
-**Documentation**: [Complete Docs](docs/README.md)  
+## Getting Started
+
+| Document | Description |
+|----------|-------------|
+| **Main README** (`../README.md`) | Project overview, quick start, basic usage, troubleshooting |
+| [Configuration Guide](CONFIGURATION.md) | Environment variables, config files, CLI options, Docker config, monitoring setup |
+| [Running Tests](RUNNING_TESTS.md) | Prerequisites, local/Docker/cloud execution, test scheduling, CI/CD examples |
+
+## Test Types and Scenarios
+
+| Document | Description |
+|----------|-------------|
+| [Scenario Definitions](SCENARIOS.md) | Detailed descriptions of all 16 test scenarios with data requirements and error handling |
+| [100 VU Baseline Testing](100VU_TESTING.md) | Standard 100 VU load test configuration and execution |
+| [Progressive Testing](PROGRESSIVE_TESTING.md) | 250->1000 VU progressive ramp testing guide |
+| [Local Progressive Testing](LOCAL_PROGRESSIVE_TESTING.md) | 100->1000 VU phased local testing across all environments |
+| [Grafana Cloud Setup](GRAFANA_CLOUD_SETUP.md) | Local Grafana + InfluxDB + K6 Cloud integration |
+
+## Enterprise Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Architecture](ARCHITECTURE.md) | System architecture, component relationships, data flow, design decisions |
+| [Test Strategy](TEST_STRATEGY.md) | Overall testing methodology, coverage matrix, success criteria |
+| [SLAs and Benchmarks](SLAS_AND_BENCHMARKS.md) | Performance SLAs, baseline metrics, capacity planning guidelines |
+| [Observability](OBSERVABILITY.md) | Monitoring, metrics reference, alerting, reporting, stage analysis |
+| [Integration](INTEGRATION.md) | CI/CD pipeline integration, tool integrations, secrets management |
+| [Governance](GOVERNANCE.md) | Roles, responsibilities, test lifecycle, change management, audit trail |
+| [Contributing](CONTRIBUTING.md) | Development workflow, coding standards, PR process, review checklist |
+| [Security](SECURITY.md) | Credential management, vulnerability reporting, secure development practices |
+| [Changelog](CHANGELOG.md) | Version history, release notes, feature additions |
+| [Glossary](GLOSSARY.md) | Domain terminology, abbreviations, framework-specific terms |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Community standards and enforcement guidelines |
+
+---
+
+## Documentation Map
+
+```
+docs/
+├── README.md                    # This file - documentation index
+├── ARCHITECTURE.md              # System architecture and design
+├── CHANGELOG.md                 # Version history and release notes
+├── CODE_OF_CONDUCT.md           # Community standards
+├── CONFIGURATION.md             # Configuration reference
+├── CONTRIBUTING.md              # Contribution guidelines
+├── GLOSSARY.md                  # Terminology reference
+├── GOVERNANCE.md                # Governance model
+├── GRAFANA_CLOUD_SETUP.md       # Grafana Cloud integration
+├── INTEGRATION.md               # CI/CD and tool integration
+├── LOCAL_PROGRESSIVE_TESTING.md # Local progressive testing
+├── OBSERVABILITY.md             # Monitoring and alerting
+├── PROGRESSIVE_TESTING.md       # Progressive load testing
+├── RUNNING_TESTS.md             # Test execution guide
+├── SCENARIOS.md                 # Scenario definitions
+├── SECURITY.md                  # Security policies
+├── SLAS_AND_BENCHMARKS.md       # Performance SLAs
+├── TEST_STRATEGY.md             # Testing methodology
+└── 100VU_TESTING.md             # 100 VU baseline testing
+```
+
+---
+
+## Framework Overview
+
+The xConnect Load Testing Framework is a Grafana K6-based performance testing suite for the InnodataX (Synergy) Freelancer platform. It covers:
+
+- **16 test scenarios**: 11 profile management + 5 job sourcing workflows
+- **6 test types**: smoke, load, stress, spike, endurance, progressive
+- **5 load phases**: 100, 250, 500, 750, 1000 virtual users
+- **31 automation scripts**: cross-platform (`.sh` + `.bat`)
+- **5 output channels**: console, HTML, JSON, CSV, InfluxDB
+- **Full monitoring stack**: Grafana + InfluxDB with pre-provisioned dashboards
+
+---
+
+## Related Resources
+
+- [K6 Documentation](https://k6.io/docs/)
+- [K6 GitHub Examples](https://github.com/grafana/k6/tree/master/examples)
+- [Performance Testing Best Practices](https://k6.io/docs/testing-guides/)
+
+---
+
+**Framework Version**: 2.0  
 **Maintained By**: Innodata QA Team
